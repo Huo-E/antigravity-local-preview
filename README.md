@@ -1,8 +1,7 @@
 # Antigravity Local Preview
 
-一款专为 **Google Antigravity** 打造的**全离线、只读、侧边栏文件预览 MCP App 插件**，无需安装 Microsoft Office 或联网，即可在 Antigravity 侧边栏直接高保真预览 `.docx`、`.pptx`、`.xlsx`、`.xls`、`.csv`、`.html` / `.htm` 文件。
+一款为 **Google Antigravity** 打造的全离线、只读、侧边栏文件预览 MCP App 插件，无需安装 Microsoft Office 或联网，即可在 Antigravity 侧边栏直接高保真预览 `.docx`、`.pptx`、`.xlsx`、`.xls`、`.csv`、`.html` / `.htm` 文件。
 
-仓库同时包含**完整源码**与**可直接安装的构建产物**（`server/index.mjs` 与单文件自包含的 `dist/viewer.html`），克隆即用，也支持随时修改源码重新构建。
 
 ---
 
@@ -10,8 +9,6 @@
 
 ### Word（`.docx`）高保真排版引擎
 - **高保真 / 简洁双视图**：默认以接近 Word 原生页面效果的「高保真」模式呈现，可一键切换至轻量「简洁」阅读模式。
-- **ECMA-376 分节与分页**：精准处理分节符、分页符、`pageBreakBefore` 与 `lastRenderedPageBreak` 去重，避免空白页；支持跨页表格拆分并自动重复 `<w:tblHeader/>` 表头行；对未内嵌分页标记的程序生成文档（如 `python-docx`）自动溢出分页。
-- **目录（TOC）与动态域**：自动计算右对齐点线/虚线前导符，支持目录点击平滑跳转书签；支持分节动态页码域（`PAGE` / `NUMPAGES` / `SECTIONPAGES`、罗马数字、破折号页码、中文数字等）与首页不同（`titlePg`）页眉页脚。
 - **原生数学公式与图形**：直接将 OOXML OMML 数学公式转换为浏览器原生 W3C MathML（支持上下标、根号、分式、矩阵、求和/积分、公式对齐等）；支持 WPS 文本框、居中锚定图、VML 图像及纯 JS `.wmf` 矢量图转 SVG 渲染。
 - **中英文排版细节**：支持东亚主题字体回退、双脚本字体栈、`*Chars` 字符缩进、分散对齐（`distribute`）与外框/内框独立表格边框。
 
@@ -53,7 +50,7 @@ antigravity-local-preview/
 
 ---
 
-## 快速安装（开箱即用，无需编译）
+## 快速安装
 
 前置要求：本地已安装 **Node.js >= 20**。
 
