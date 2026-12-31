@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Preview</title>
+  <style>/*__VIEWER_CSS__*/</style>
+</head>
+<body>
+  <header id="toolbar" class="toolbar">
+    <div class="tb-left">
+      <span id="ext-badge" class="badge">FILE</span>
+      <span id="file-name" class="file-name" title="">Local Preview</span>
+      <span id="file-meta" class="file-meta"></span>
+    </div>
+    <div class="tb-right">
+      <div id="mode-switch" class="segmented hidden" role="group" aria-label="View mode">
+        <button id="btn-mode-preview" class="seg-btn active" type="button">预览</button>
+        <button id="btn-mode-source" class="seg-btn" type="button">源码</button>
+      </div>
+      <div id="search-box" class="search-box hidden">
+        <input id="search-input" type="search" placeholder="筛选 / 搜索..." autocomplete="off" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <div id="zoom-controls" class="zoom-group hidden">
+        <button id="btn-zoom-out" class="icon-btn" type="button" title="缩小字号">A-</button>
+        <button id="btn-zoom-in" class="icon-btn" type="button" title="放大字号">A+</button>
+      </div>
+      <button id="btn-copy" class="icon-btn hidden" type="button" title="复制纯文本">复制文本</button>
+    </div>
+  </header>
+
+  <nav id="subbar" class="subbar hidden"></nav>
+
+  <main id="viewport" class="viewport">
+    <div id="status-box" class="status-box">
+      <div class="spinner"></div>
+      <p id="status-text">正在等待文件加载...</p>
+    </div>
+  </main>
+
+  <script>/*__VIEWER_JS__*/</script>
+</body>
+</html>

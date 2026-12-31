@@ -1,0 +1,644 @@
+:root {
+  --bg-1: var(--color-background-primary, #ffffff);
+  --bg-2: var(--color-background-secondary, #f5f6f8);
+  --bg-3: var(--color-background-tertiary, #ebedf0);
+  --fg-1: var(--color-text-primary, #1f2328);
+  --fg-2: var(--color-text-secondary, #59636e);
+  --fg-3: var(--color-text-tertiary, #818b98);
+  --bd-1: var(--color-border-primary, #d8dee4);
+  --bd-2: var(--color-border-secondary, #e6ebf1);
+  --accent: var(--color-ring-primary, #2563eb);
+  --font-ui: var(--font-sans, system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --doc-scale: 1;
+}
+
+:root[data-theme="dark"] {
+  --bg-1: var(--color-background-primary, #181a1f);
+  --bg-2: var(--color-background-secondary, #21242b);
+  --bg-3: var(--color-background-tertiary, #2c313c);
+  --fg-1: var(--color-text-primary, #e6edf3);
+  --fg-2: var(--color-text-secondary, #9da7b3);
+  --fg-3: var(--color-text-tertiary, #7d8590);
+  --bd-1: var(--color-border-primary, #343942);
+  --bd-2: var(--color-border-secondary, #2a2f38);
+  --accent: var(--color-ring-primary, #60a5fa);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+.toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--bd-1);
+  min-height: 40px;
+  flex-wrap: wrap;
+}
+
+.tb-left, .tb-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tb-left { flex: 1 1 160px; }
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-3);
+  color: var(--fg-1);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.badge.docx { background: #2563eb22; color: #2563eb; border: 1px solid #2563eb44; }
+.badge.xlsx, .badge.xls, .badge.csv { background: #16a34a22; color: #16a34a; border: 1px solid #16a34a44; }
+.badge.pptx { background: #ea580c22; color: #ea580c; border: 1px solid #ea580c44; }
+.badge.html, .badge.htm { background: #9333ea22; color: #9333ea; border: 1px solid #9333ea44; }
+
+:root[data-theme="dark"] .badge.docx { color: #60a5fa; }
+:root[data-theme="dark"] .badge.xlsx,
+:root[data-theme="dark"] .badge.xls,
+:root[data-theme="dark"] .badge.csv { color: #4ade80; }
+:root[data-theme="dark"] .badge.pptx { color: #fb923c; }
+:root[data-theme="dark"] .badge.html,
+:root[data-theme="dark"] .badge.htm { color: #c084fc; }
+
+.file-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-meta {
+  font-size: 11px;
+  color: var(--fg-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-1);
+  border: 1px solid var(--bd-1);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg-1);
+  font-size: 12px;
+  width: 140px;
+}
+
+.search-count {
+  font-size: 11px;
+  color: var(--fg-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--bg-3);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--fg-2);
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.zoom-group { display: inline-flex; gap: 3px; }
+
+.icon-btn {
+  border: 1px solid var(--bd-1);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.icon-btn:hover { background: var(--bg-3); }
+
+.subbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--bd-2);
+  overflow-x: auto;
+}
+
+.sheet-tab {
+  border: 1px solid var(--bd-1);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  border-radius: 5px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sheet-tab.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--bg-1);
+}
+
+.viewport {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 0;
+  position: relative;
+}
+
+.status-box {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--fg-2);
+  padding: 24px;
+  text-align: center;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--bd-1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-box {
+  max-width: 520px;
+  background: var(--bg-2);
+  border: 1px solid #ef444466;
+  border-radius: 8px;
+  padding: 16px 18px;
+  color: var(--fg-1);
+  text-align: left;
+}
+.error-title { color: #ef4444; font-weight: 700; margin-bottom: 6px; }
+
+/* DOCX High-Fidelity (docx-preview + OOXML Word-Parity Engine) */
+.docx-hf-stage {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-3);
+  padding: 14px 10px 36px;
+  overflow-x: auto;
+}
+.docx-hf-stage .docx-hf-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.docx-hf-stage section.docx-hf {
+  background: #ffffff !important;
+  color: #000000;
+  line-height: var(--docx-grid-lh, 1.32);
+  font-family: "Times New Roman", "宋体", SimSun, serif;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18) !important;
+  margin-bottom: 0 !important;
+  border-radius: 2px;
+}
+/* Word Normal Table rule: cells default to 0pt bottom margin & single spacing unless explicitly styled */
+:where(.docx-hf-stage section.docx-hf td p) {
+  margin-bottom: 0pt;
+  line-height: 1.25;
+}
+/* Preserve exact 1-line height on empty spacer paragraphs (e.g. cover pages) */
+.docx-hf-stage section.docx-hf p:empty::before {
+  content: "\00a0";
+}
+/* Preserve trailing-space underlines on form fill-in blanks (姓名：______) */
+.docx-hf-stage section.docx-hf span[style*="underline"] {
+  white-space: break-spaces;
+}
+/* Word TOC Hyperlink rule: suppress Hyperlink character-style blue & underline on _Toc* bookmarks */
+.docx-hf-stage a.lp-toc-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.docx-hf-stage a.lp-toc-link span:not([style*="color"]) {
+  color: inherit;
+}
+.docx-hf-stage a.lp-toc-link span:not([style*="text-decoration"]) {
+  text-decoration: none;
+}
+.docx-hf-stage a.lp-toc-link:hover {
+  opacity: 0.78;
+}
+/* Word Right-Aligned Tab & Dot/Hyphen/Underscore Leader Layout */
+.docx-hf-stage .lp-tab-row {
+  display: flex;
+  align-items: last baseline;
+  width: 100%;
+  text-indent: 0 !important;
+}
+.docx-hf-stage p.lp-tab-row-p {
+  text-indent: 0 !important;
+}
+.docx-hf-stage .lp-tab-lead-text {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.docx-hf-stage .lp-tab-leader {
+  flex: 1 1 16pt;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0 3pt;
+  text-align: right;
+  user-select: none;
+}
+.docx-hf-stage .lp-tab-leader[data-leader="dot"]::after {
+  content: "........................................................................................................................................................................................................................";
+  letter-spacing: 1.15pt;
+}
+.docx-hf-stage .lp-tab-leader[data-leader="middleDot"]::after {
+  content: "························································································································································································································";
+  letter-spacing: 1.15pt;
+}
+.docx-hf-stage .lp-tab-leader[data-leader="hyphen"]::after {
+  content: "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------";
+  letter-spacing: 1pt;
+}
+.docx-hf-stage .lp-tab-leader[data-leader="underscore"],
+.docx-hf-stage .lp-tab-leader[data-leader="heavy"] {
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.18em);
+}
+.docx-hf-stage .lp-tab-tail {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* DOCX Native OMML -> W3C MathML Typography */
+.docx-hf-stage .lp-docx-math-para {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 3pt 0;
+  text-indent: 0;
+  overflow: visible;
+}
+.docx-hf-stage .lp-docx-math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  text-indent: 0;
+}
+.docx-hf-stage math {
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", "宋体", serif;
+}
+.docx-hf-stage img {
+  max-width: 100%;
+}
+
+/* DOCX Clean Reader (mammoth) Style */
+.docx-wrap {
+  max-width: 860px;
+  margin: 16px auto 36px;
+  padding: 28px 34px;
+  background: var(--bg-1);
+  border: 1px solid var(--bd-2);
+  border-radius: 8px;
+  font-size: calc(14px * var(--doc-scale));
+  line-height: 1.72;
+  word-break: break-word;
+}
+.docx-wrap h1, .docx-wrap h2, .docx-wrap h3, .docx-wrap h4 {
+  margin: 1.2em 0 0.5em;
+  line-height: 1.35;
+}
+.docx-wrap h1 { font-size: 1.6em; border-bottom: 1px solid var(--bd-2); padding-bottom: 6px; }
+.docx-wrap h2 { font-size: 1.32em; }
+.docx-wrap h3 { font-size: 1.14em; }
+.docx-wrap p { margin: 0.55em 0; }
+.docx-wrap img { max-width: 100%; height: auto; border-radius: 4px; margin: 8px 0; }
+.docx-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 0.92em;
+}
+.docx-wrap th, .docx-wrap td {
+  border: 1px solid var(--bd-1);
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.docx-wrap th { background: var(--bg-2); font-weight: 600; }
+.docx-wrap blockquote {
+  margin: 10px 0;
+  padding: 6px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-2);
+  color: var(--fg-2);
+}
+
+.warn-bar {
+  max-width: 860px;
+  margin: 10px auto 0;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--fg-2);
+  background: var(--bg-2);
+  border: 1px solid var(--bd-2);
+  border-radius: 6px;
+}
+
+/* Spreadsheet Table Style (Excel-Parity Grid + Merged Cells) */
+.sheet-wrap {
+  width: 100%;
+  padding: 0;
+}
+.sheet-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  font-size: calc(12.5px * var(--doc-scale));
+}
+.sheet-table th, .sheet-table td {
+  border-right: 1px solid var(--bd-2);
+  border-bottom: 1px solid var(--bd-2);
+  padding: 5px 10px;
+  max-width: 460px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.sheet-table td.wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+  vertical-align: top;
+  line-height: 1.45;
+}
+.sheet-table td.merged-banner {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--bg-2) 70%, var(--bg-1)) !important;
+  max-width: none;
+}
+.sheet-table td:hover { white-space: pre-wrap; word-break: break-word; }
+.sheet-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-2);
+  color: var(--fg-2);
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid var(--bd-1);
+  user-select: none;
+}
+.sheet-table .row-num {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-2);
+  color: var(--fg-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  width: 44px;
+  min-width: 44px;
+  user-select: none;
+}
+.sheet-table thead .row-num { z-index: 3; }
+.sheet-table tbody tr:nth-child(even) td:not(.row-num) { background: color-mix(in srgb, var(--bg-2) 45%, var(--bg-1)); }
+.sheet-table tbody tr:hover td:not(.row-num) { background: color-mix(in srgb, var(--accent) 10%, var(--bg-1)); }
+.sheet-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-footer {
+  padding: 12px;
+  text-align: center;
+  color: var(--fg-2);
+  font-size: 12px;
+}
+
+/* PPTX High-Fidelity Canvas (pptx-preview) */
+.pptx-hf-stage {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-3);
+  padding: 14px 10px 36px;
+  overflow-x: auto;
+}
+.pptx-hf-stage .pptx-preview-wrapper {
+  background: transparent !important;
+  height: auto !important;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.pptx-hf-stage [class*="pptx-preview-slide-wrapper-"] {
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 0 !important;
+}
+.pptx-hf-label {
+  width: 960px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg-2);
+  margin-bottom: -12px;
+  display: flex;
+  justify-content: space-between;
+}
+.pptx-hf-stage .lp-omml-math math {
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif;
+}
+.pptx-hf-stage td {
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+/* PPTX Outline Slide Cards */
+.pptx-wrap {
+  max-width: 900px;
+  margin: 16px auto 40px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.slide-card {
+  background: var(--bg-1);
+  border: 1px solid var(--bd-1);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--bd-2);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+.slide-num { font-weight: 700; color: var(--accent); }
+.slide-body {
+  padding: 20px 26px;
+  min-height: 220px;
+  font-size: calc(14px * var(--doc-scale));
+  line-height: 1.65;
+}
+.slide-title {
+  font-size: 1.38em;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--fg-1);
+}
+.slide-para { margin: 5px 0; }
+.slide-para.lvl-1 { padding-left: 18px; }
+.slide-para.lvl-2 { padding-left: 36px; }
+.slide-para.lvl-3 { padding-left: 54px; }
+.slide-media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.slide-media img {
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border: 1px solid var(--bd-2);
+  border-radius: 6px;
+  background: #fff;
+}
+.slide-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 0.9em;
+}
+.slide-table th, .slide-table td {
+  border: 1px solid var(--bd-1);
+  padding: 6px 8px;
+  text-align: left;
+}
+.slide-table tr:first-child td { background: var(--bg-2); font-weight: 600; }
+.slide-notes {
+  border-top: 1px dashed var(--bd-1);
+  padding: 8px 16px;
+  background: var(--bg-2);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+.slide-notes summary { cursor: pointer; font-weight: 600; }
+
+/* HTML Sandboxed Preview & Source */
+.html-banner {
+  padding: 6px 12px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--bd-2);
+  font-size: 11.5px;
+  color: var(--fg-2);
+}
+.html-shadow-host {
+  margin: 14px auto 32px;
+  max-width: 1040px;
+  background: #ffffff;
+  color: #1f2328;
+  border: 1px solid var(--bd-1);
+  border-radius: 8px;
+  padding: 20px 24px;
+  min-height: 300px;
+  overflow: auto;
+}
+.source-pre {
+  margin: 0;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: calc(12.5px * var(--doc-scale));
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--fg-1);
+  background: var(--bg-1);
+}
+
+/* Zero-reflow search highlights + active match ring */
+mark.hl {
+  background: #fde047cc;
+  color: #111827;
+  padding: 0;
+  border-radius: 2px;
+}
+mark.hl.active {
+  background: #f97316;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px #ea580c;
+}

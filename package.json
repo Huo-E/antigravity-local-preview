@@ -1,0 +1,39 @@
+{
+  "name": "antigravity-local-preview",
+  "version": "1.4.0",
+  "description": "Offline read-only side-panel viewer MCP App plugin for Antigravity supporting .docx, .pptx, .xlsx, .xls, .csv, and .html/.htm files.",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "build:install": "node src/build.mjs --install"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp-app",
+    "docx",
+    "pptx",
+    "xlsx",
+    "office-preview",
+    "offline-viewer"
+  ],
+  "author": "Huo-E",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Huo-E/antigravity-local-preview.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "docx-preview": "^0.4.1",
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "pptx-preview": "^1.0.7",
+    "xlsx": "^0.18.5",
+    "zod": "^4.6.7"
+  }
+}

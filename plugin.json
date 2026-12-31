@@ -1,0 +1,9 @@
+{
+  "name": "local-preview",
+  "displayName": "Local Preview",
+  "version": "1.4.0",
+  "description": "Offline read-only side-panel viewer for local .docx, .pptx, .xlsx, .xls, .csv, and .html/.htm files with Office-grade pagination, OMML math, tables, and vector rendering.",
+  "author": "Huo-E",
+  "repository": "https://github.com/Huo-E/antigravity-local-preview",
+  "logo": "assets/logo.svg"
+}
